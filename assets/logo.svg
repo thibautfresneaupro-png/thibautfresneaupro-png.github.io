@@ -1,0 +1,6 @@
+<svg viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg" fill="none" role="img" aria-label="Autonomie Libre">
+  <path d="M24 4 44 19v23a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V19L24 4Z" fill="currentColor"/>
+  <path d="M24 37c0-8 5.5-13.5 13.5-13.5C37.5 31.5 32 37 24 37Z" fill="#D97757"/>
+  <path d="M24 37c0-6-4-10-10-10 0 6 4 10 10 10Z" fill="#FBF7F0"/>
+  <path d="M24 37V26" stroke="#FBF7F0" stroke-width="1.6" stroke-linecap="round"/>
+</svg>

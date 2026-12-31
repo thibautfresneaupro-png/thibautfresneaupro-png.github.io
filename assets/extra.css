@@ -1,0 +1,19 @@
+/* Maillage + fluidité (complément de style.css) */
+.crumb{padding:20px 28px 0;font-size:.88rem;color:var(--muted)}
+.crumb a{color:var(--muted);text-decoration:none}
+.crumb a:hover{color:var(--accent-2)}
+.crumb .sep{margin:0 6px;color:var(--line)}
+.crumb span:last-child{color:var(--ink);font-weight:600}
+.related{background:var(--sage);padding:72px 0}
+.related h2{margin-bottom:32px}
+.rel-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:22px}
+.rel-card{display:flex;flex-direction:column;background:var(--surface);border:1px solid var(--line);border-radius:18px;overflow:hidden;text-decoration:none;color:var(--ink);box-shadow:var(--shadow-sm);transition:.25s}
+.rel-card:hover{transform:translateY(-5px);box-shadow:var(--shadow)}
+.rel-card img{aspect-ratio:16/9;object-fit:cover;width:100%}
+.rel-card div{padding:18px 20px 22px}
+.rel-card h3{font-size:1.1rem;margin-bottom:6px}
+.rel-card p{color:var(--muted);font-size:.9rem;margin:0}
+.reveal{opacity:0;transform:translateY(22px);transition:opacity .6s ease,transform .6s ease}
+.reveal.on{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none}}
+.guide-body a{color:var(--accent-2);font-weight:600}
