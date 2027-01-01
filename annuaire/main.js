@@ -7,3 +7,5 @@ var AIM={me:'https://files.catbox.moe/ugljvb.jpg',tele:'https://files.catbox.moe
 var hb2=document.querySelector('.hero .bg')||document.querySelector('.guide-hero .bg');
 if(hb2){hb2.style.backgroundImage='linear-gradient(180deg,rgba(22,38,31,.35),rgba(22,38,31,.8)),url('+AIM.pro+')';hb2.style.backgroundSize='cover';hb2.style.backgroundPosition='center';}
 document.querySelectorAll('.card .thumb').forEach(function(t){var h=t.parentElement.querySelector('h3');var n=h?h.textContent.trim():'';var u=(n==='Présence Verte')?AIM.tele:AIM.me;t.style.backgroundImage='linear-gradient(180deg,rgba(22,38,31,.15),rgba(22,38,31,.55)),url('+u+')';t.style.backgroundSize='cover';t.style.backgroundPosition='center';t.style.color='#fff';t.style.textShadow='0 1px 6px rgba(0,0,0,.6)';});
+// Héros accueil : installateur au travail
+(function(){var s=(location.pathname.split('/').pop()||'index.html');if(s==='index.html'||s===''){var hb=document.querySelector('.hero .bg');if(hb){hb.style.backgroundImage='linear-gradient(180deg,rgba(22,38,31,.35),rgba(22,38,31,.8)),url(https://files.catbox.moe/yglpcr.png)';hb.style.backgroundSize='cover';hb.style.backgroundPosition='center';}}})();
