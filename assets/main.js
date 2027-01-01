@@ -124,5 +124,3 @@ if ('IntersectionObserver' in window) {
   window.addEventListener('scroll', fabVis, { passive: true });
   fabVis();
 })();
-// Héros accueil : couple senior complice (cuisine adaptée)
-(function(){var s=(location.pathname.split('/').pop()||'index.html');if(s==='index.html'||s===''){var hi=document.querySelector('.hero .bg img');if(hi)hi.src='https://files.catbox.moe/mr509w.png';}})();
