@@ -107,6 +107,19 @@ if ('IntersectionObserver' in window) {
     }
   });
 
+  var leadForm = document.getElementById('leadForm');
+  if (leadForm) {
+    leadForm.addEventListener('submit', function (e) {
+      if (KEY === 'CLE_WEB3FORMS') {
+        e.preventDefault();
+        var g = function (n) { var el = leadForm.querySelector('[name=' + n + ']'); return el ? el.value : ''; };
+        var body = encodeURIComponent('Besoin: ' + g('need') + '\nVille: ' + g('city') + '\nNom: ' + g('name') + '\nTel: ' + g('phone'));
+        var mailto = 'mailto:tfb.holding@gmail.com?subject=' + encodeURIComponent('Demande devis - Autonomie Libre') + '&body=' + body;
+        leadForm.outerHTML = '<div class="ql-done" style="background:rgba(255,255,255,.12);border-radius:16px;padding:24px"><strong>✓ Presque fini.</strong><p>Cliquez pour envoyer votre demande (elle part par email, rien à installer).</p><a class="btn" href="' + mailto + '">Envoyer ma demande</a><p class="ql-trust">Votre demande arrive directement dans notre boîte.</p></div>';
+      }
+    });
+  }
+
   function fabVis() { fab.classList.toggle('show', window.scrollY > 300); }
   window.addEventListener('scroll', fabVis, { passive: true });
   fabVis();
