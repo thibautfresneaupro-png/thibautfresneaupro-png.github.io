@@ -1,0 +1,62 @@
+<!DOCTYPE html><html lang="fr"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>Tableau de bord · Supervision des 3 business</title><meta name="robots" content="noindex"><link rel="stylesheet" href="../assets/style.css"><link rel="stylesheet" href="../assets/extra.css"><style>
+.dash{max-width:1100px;margin:0 auto;padding:40px 24px}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:16px;margin:24px 0}
+.kpi{background:#fff;border:1px solid var(--line);border-radius:16px;padding:20px;text-align:center}
+.kpi .n{font-family:var(--serif);font-size:2rem;font-weight:600;color:var(--primary)}
+.kpi .l{color:var(--muted);font-size:.85rem;margin-top:4px}
+.biz{background:#fff;border:1px solid var(--line);border-radius:16px;padding:22px;margin-bottom:16px}
+.biz h3{margin-bottom:6px}
+.biz .url{font-size:.9rem;word-break:break-all}
+.tag{display:inline-block;background:var(--sage);color:var(--primary);border-radius:999px;padding:4px 12px;font-size:.8rem;font-weight:600;margin-left:8px}
+table{width:100%;border-collapse:collapse;background:#fff;border-radius:12px;overflow:hidden}
+th,td{padding:12px 14px;text-align:left;border-bottom:1px solid var(--line);font-size:.92rem;vertical-align:top}
+th{background:var(--sage);color:var(--primary)}
+.log{background:#fff;border:1px solid var(--line);border-radius:16px;padding:20px}
+.log li{margin-bottom:8px;font-size:.92rem}
+</style></head><body>
+<header id="header" class="scrolled"><div class="bar"><a class="logo" href="index.html">supervision<b>business</b></a><nav class="nav"><a class="nl" href="#chiffres">Chiffres</a><a class="nl" href="#sites">Sites</a><a class="nl" href="#actions">Actions</a><a class="nl" href="#journal">Journal</a></nav></div></header>
+<div class="dash">
+<span class="eyebrow">Tableau de bord</span>
+<h1 style="margin:12px 0">Supervision des 3 business</h1>
+<p style="color:var(--muted)">Tout au même endroit : les sites, les chiffres, ce que je fais, et ce qui reste à toi. Mis à jour à chaque avancée.</p>
+
+<section id="chiffres"><h2>Les chiffres</h2>
+<div class="kpis">
+<div class="kpi"><div class="n">3</div><div class="l">sites en ligne</div></div>
+<div class="kpi"><div class="n">0</div><div class="l">leads captés</div></div>
+<div class="kpi"><div class="n">0</div><div class="l">pros abonnés</div></div>
+<div class="kpi"><div class="n">0 €</div><div class="l">CA encaissé</div></div>
+</div>
+<p style="color:var(--muted);font-size:.9rem">Les compteurs leads/pros/CA sont à 0 tant que les premiers contacts n'arrivent pas. Pour le trafic réel, branche Google Analytics / Search Console (connexion) et j'affiche les visites ici.</p>
+</section>
+
+<section id="sites"><h2>Les sites</h2>
+<div class="biz"><h3>Seniors / autonomie <span class="tag">lead-gen + affiliation</span></h3><p class="url"><a href="https://thibautfresneaupro-png.github.io/">https://thibautfresneaupro-png.github.io/</a></p><p>17 pages, maillage, quiz + CTA, capture par email OK. Cash : 3-6 mois. Prochaine action : signer 2-3 installateurs + trafic organique.</p></div>
+<div class="biz"><h3>Intime Libre (adulte) <span class="tag">affiliation</span></h3><p class="url"><a href="https://thibautfresneaupro-png.github.io/intime/">https://thibautfresneaupro-png.github.io/intime/</a></p><p>6 pages, maillage, sitemap. Liens Lovehoney en direct ; commission à activer via compte affilié. Cash : 3-6 mois.</p></div>
+<div class="biz"><h3>Annuaire Autonomie <span class="tag">abonnement pro</span></h3><p class="url"><a href="https://thibautfresneaupro-png.github.io/annuaire/">https://thibautfresneaupro-png.github.io/annuaire/</a></p><p>8 villes, filtre, inscription pro 30 €/mois. Cash le + rapide : 1-3 mois dès 10-20 pros payants. Prochaine action : recruter les pros.</p></div>
+</section>
+
+<section id="actions"><h2>Les actions (qui fait quoi)</h2>
+<table><tr><th>Action</th><th>Qui</th><th>Statut</th></tr>
+<tr><td>Sites + capture + maillage + SEO</td><td>moi</td><td>fait</td></tr>
+<tr><td>Envoyer emails recrutement pros / installateurs</td><td>moi (préparé) → envoi via connexion email</td><td>prêt, connexion requise</td></tr>
+<tr><td>Créer compte affilié Lovehoney</td><td>moi (préparé) → validation email par toi</td><td>connexion requise</td></tr>
+<tr><td>Signer deals / pros + encaisser (Stripe)</td><td>toi</td><td>à faire</td></tr>
+<tr><td>Domaine autonomie-libre.fr (optionnel)</td><td>toi (achat) → moi (branchement)</td><td>optionnel</td></tr>
+<tr><td>Trafic organique (posts communautés)</td><td>moi (préparé) → post via tes comptes</td><td>prêt, connexion requise</td></tr>
+<tr><td>Analytics / Search Console (chiffres trafic)</td><td>toi (connexion) → moi (affichage)</td><td>optionnel</td></tr>
+</table>
+</section>
+
+<section id="journal"><h2>Journal (ce que je fais)</h2>
+<div class="log"><ul>
+<li>2027-01-01 : 3 sites en ligne (seniors 17 p., adulte 6 p., annuaire 8 villes), capture email sans clé, maillage + sitemap + SEO.</li>
+<li>2027-01-01 : kit recrutement pros + posts organiques prêts (LIVRABLES/KIT-RECRUTEMENT-ORGANIQUE.md).</li>
+<li>2027-01-01 : récap + plan d'action cash dans LIVRABLES/.</li>
+<li>2027-01-01 : tableau de bord de supervision créé.</li>
+<li>À venir : envoi emails + compte affilié dès connexions ; recrutement pros ; trafic organique ; mise à jour des chiffres.</li>
+</ul></div>
+</section>
+</div>
+<script src="../assets/main.js"></script>
+</body></html>
