@@ -17,3 +17,26 @@
 .reveal.on{opacity:1;transform:none}
 @media(prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none}}
 .guide-body a{color:var(--accent-2);font-weight:600}
+/* Conversion : CTA flottant + quiz + CTA in-article */
+.sticky-cta{position:fixed;right:22px;bottom:22px;z-index:90;display:inline-flex;align-items:center;gap:10px;background:var(--accent);color:#fff;border:none;border-radius:999px;padding:16px 26px;font-weight:600;font-size:1rem;cursor:pointer;box-shadow:0 12px 30px rgba(217,119,87,.45);opacity:0;transform:translateY(16px);pointer-events:none;transition:.3s}
+.sticky-cta.show{opacity:1;transform:none;pointer-events:auto}
+.sticky-cta .dot{width:9px;height:9px;border-radius:50%;background:#fff;animation:pulse 1.6s infinite}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.4}}
+.ql-modal{position:fixed;inset:0;z-index:200;background:rgba(22,38,31,.55);backdrop-filter:blur(4px);display:none;align-items:center;justify-content:center;padding:20px}
+.ql-modal.open{display:flex}
+.ql-box{background:#fff;border-radius:22px;max-width:440px;width:100%;padding:30px;position:relative;box-shadow:0 30px 80px rgba(0,0,0,.3)}
+.ql-close{position:absolute;top:14px;right:16px;background:none;border:none;font-size:1.6rem;cursor:pointer;color:var(--muted)}
+.ql-head strong{display:block;font-family:var(--serif);font-size:1.4rem;margin-bottom:4px}
+.ql-head span{color:var(--muted);font-size:.9rem}
+.ql-form{margin-top:20px;display:grid;gap:14px}
+.ql-step label{font-weight:600;display:block;margin-bottom:10px}
+.ql-opts{display:grid;gap:10px}
+.ql-opt{background:var(--sage);border:1px solid var(--line);border-radius:12px;padding:14px;font-weight:600;cursor:pointer;text-align:left;transition:.2s}
+.ql-opt:hover{background:var(--sage-2);border-color:var(--primary-2)}
+.ql-step input{width:100%;padding:14px;border-radius:12px;border:1px solid var(--line);font-size:1rem;margin-bottom:10px}
+.ql-trust{font-size:.8rem;color:var(--muted);text-align:center}
+.ql-done{text-align:center;padding:20px 0}
+.mid-cta{margin:40px 0;background:var(--sage);border-radius:18px;padding:26px;display:flex;flex-wrap:wrap;gap:14px;align-items:center;justify-content:space-between}
+.mid-cta strong{font-family:var(--serif);font-size:1.2rem;display:block}
+.mid-cta span{color:var(--muted);font-size:.95rem}
+@media(max-width:640px){.sticky-cta{right:14px;left:14px;bottom:14px;justify-content:center}}

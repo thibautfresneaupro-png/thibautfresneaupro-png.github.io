@@ -27,3 +27,80 @@ if ('IntersectionObserver' in window) {
 } else {
   document.querySelectorAll('.reveal').forEach(function (el) { el.classList.add('on'); });
 }
+
+// ---- Conversion : CTA flottant + quiz de qualification + CTA in-article ----
+(function () {
+  var KEY = 'CLE_WEB3FORMS';
+  var REDIRECT = 'https://thibautfresneaupro-png.github.io/merci.html';
+  var fab = document.createElement('button');
+  fab.className = 'sticky-cta';
+  fab.type = 'button';
+  fab.innerHTML = '<span class="dot"></span> 3 devis gratuits';
+  fab.setAttribute('aria-label', 'Recevoir 3 devis gratuits');
+  document.body.appendChild(fab);
+
+  var modal = document.createElement('div');
+  modal.className = 'ql-modal';
+  modal.setAttribute('role', 'dialog');
+  modal.setAttribute('aria-modal', 'true');
+  var opts = ['Monte-escalier', 'Téléassistance', 'Aménagement logement', 'Aides financières'];
+  modal.innerHTML =
+    '<div class="ql-box">' +
+    '<button class="ql-close" type="button" aria-label="Fermer">&times;</button>' +
+    '<div class="ql-head"><strong>Votre projet en 3 questions</strong><span>Gratuit, sans engagement. On vous rappelle sous 24 h.</span></div>' +
+    '<form class="ql-form" action="https://api.web3forms.com/submit" method="POST">' +
+    '<input type="hidden" name="access_key" value="' + KEY + '">' +
+    '<input type="hidden" name="subject" value="Lead quiz - Autonomie Libre">' +
+    '<input type="hidden" name="from_name" value="Autonomie Libre">' +
+    '<input type="hidden" name="redirect" value="' + REDIRECT + '">' +
+    '<input type="checkbox" name="botcheck" style="display:none">' +
+    '<div class="ql-step" data-step="1"><label>Votre besoin ?</label><div class="ql-opts">' +
+    opts.map(function (o) { return '<button type="button" class="ql-opt" data-val="' + o + '">' + o + '</button>'; }).join('') +
+    '</div><input type="hidden" name="need" value=""></div>' +
+    '<div class="ql-step" data-step="2" hidden><label>Votre ville / code postal ?</label><input name="city" placeholder="Lyon, 69000" required><button type="button" class="btn ql-next">Continuer</button></div>' +
+    '<div class="ql-step" data-step="3" hidden><label>On vous rappelle où ?</label><input name="name" placeholder="Votre nom" required><input name="phone" type="tel" placeholder="06 12 34 56 78" required><button class="btn big" type="submit">Recevoir mes 3 devis</button><p class="ql-trust">Sans engagement. Vos données ne sont pas revendues.</p></div>' +
+    '</form></div>';
+  document.body.appendChild(modal);
+
+  function show(n) {
+    modal.querySelectorAll('.ql-step').forEach(function (s) { s.hidden = (+s.dataset.step !== n); });
+  }
+  function open() { modal.classList.add('open'); show(1); document.body.style.overflow = 'hidden'; }
+  function close() { modal.classList.remove('open'); document.body.style.overflow = ''; }
+  fab.addEventListener('click', open);
+  modal.querySelector('.ql-close').addEventListener('click', close);
+  modal.addEventListener('click', function (e) { if (e.target === modal) close(); });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape') close(); });
+  modal.querySelectorAll('.ql-opt').forEach(function (b) {
+    b.addEventListener('click', function () {
+      modal.querySelector('[name=need]').value = b.dataset.val;
+      show(2);
+    });
+  });
+  var cityInput = modal.querySelector('[data-step="2"] input');
+  function next2() { if (cityInput.value.trim()) show(3); }
+  modal.querySelector('.ql-next').addEventListener('click', next2);
+  cityInput.addEventListener('keydown', function (e) { if (e.key === 'Enter') { e.preventDefault(); next2(); } });
+
+  var gb = document.querySelector('.guide-body');
+  if (gb) {
+    var mid = document.createElement('div');
+    mid.className = 'mid-cta';
+    mid.innerHTML = '<div><strong>Besoin d’un avis personnalisé ?</strong><span>Recevez 3 devis d’installateurs vérifiés près de chez vous, gratuit.</span></div><button class="btn" type="button">Recevoir mes devis</button>';
+    mid.querySelector('button').addEventListener('click', open);
+    gb.appendChild(mid);
+  }
+
+  modal.querySelector('.ql-form').addEventListener('submit', function (e) {
+    if (KEY === 'CLE_WEB3FORMS') {
+      e.preventDefault();
+      var box = modal.querySelector('.ql-box');
+      box.innerHTML = '<div class="ql-done"><strong>✓ Bien reçu (démo).</strong><p>Branchez la clé Web3Forms pour activer l’envoi réel des leads.</p><button class="btn" type="button">Fermer</button></div>';
+      box.querySelector('button').addEventListener('click', close);
+    }
+  });
+
+  function fabVis() { fab.classList.toggle('show', window.scrollY > 300); }
+  window.addEventListener('scroll', fabVis, { passive: true });
+  fabVis();
+})();
