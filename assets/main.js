@@ -94,8 +94,15 @@ if ('IntersectionObserver' in window) {
   modal.querySelector('.ql-form').addEventListener('submit', function (e) {
     if (KEY === 'CLE_WEB3FORMS') {
       e.preventDefault();
+      var f = e.target;
+      var need = (f.querySelector('[name=need]') || {}).value || '';
+      var city = (f.querySelector('[name=city]') || {}).value || '';
+      var name = (f.querySelector('[name=name]') || {}).value || '';
+      var phone = (f.querySelector('[name=phone]') || {}).value || '';
+      var body = encodeURIComponent('Besoin: ' + need + '\nVille: ' + city + '\nNom: ' + name + '\nTel: ' + phone);
+      var mailto = 'mailto:tfb.holding@gmail.com?subject=' + encodeURIComponent('Demande devis - Autonomie Libre') + '&body=' + body;
       var box = modal.querySelector('.ql-box');
-      box.innerHTML = '<div class="ql-done"><strong>✓ Bien reçu (démo).</strong><p>Branchez la clé Web3Forms pour activer l’envoi réel des leads.</p><button class="btn" type="button">Fermer</button></div>';
+      box.innerHTML = '<div class="ql-done"><strong>✓ Presque fini.</strong><p>Cliquez pour envoyer votre demande (elle part par email, rien à installer).</p><a class="btn" href="' + mailto + '">Envoyer ma demande</a><p class="ql-trust">Votre demande arrive directement dans notre boîte.</p><button class="btn ghost" type="button" style="color:var(--muted);border-color:var(--line)">Fermer</button></div>';
       box.querySelector('button').addEventListener('click', close);
     }
   });
